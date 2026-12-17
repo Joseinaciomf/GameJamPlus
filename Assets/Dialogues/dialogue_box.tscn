@@ -15,6 +15,8 @@ texture = ExtResource("2_m4aga")
 
 [node name="DialogueBox" type="CanvasLayer" unique_id=505788276]
 script = ExtResource("1_lihx8")
+typewriter_volume_db = -24.0
+typewriter_step_chars = 3
 
 [node name="Portrait" type="TextureRect" parent="." unique_id=685990183]
 anchors_preset = 15
