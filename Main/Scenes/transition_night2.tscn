@@ -13,7 +13,7 @@ grow_vertical = 2
 script = ExtResource("1_trans")
 text_speed = 0.07
 dialogue_prefix = "TRANS_01"
-next_scene_path = "res://Main/Scenes/credits.tscn"
+next_scene_path = "res://Main/Scenes/room.tscn"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2122921489]
 layout_mode = 1

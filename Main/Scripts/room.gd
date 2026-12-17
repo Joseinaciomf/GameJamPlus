@@ -580,7 +580,8 @@ func _on_hotspot_pressed(button_name: String) -> void:
 ## Dispara o diálogo inicial da Sombra ao entrar no quarto
 func trigger_intro_shadow() -> void:
 	if dialogue_box:
-		dialogue_box.start_dialogue_filtered("Sombra", "res://Assets/Dialogues/Dialogues.csv")
+		var prefixo: String = "NOITE2_SOMBRA" if Global.noite == 2 else "Sombra"
+		dialogue_box.start_dialogue_filtered(prefixo, "res://Assets/Dialogues/Dialogues.csv")
 
 ## Primeiro toca o diálogo de usar a chave; ao fechar, toca OBJ_PORTA_01
 func trigger_door_with_key_sequence() -> void:

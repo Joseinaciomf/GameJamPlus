@@ -1,4 +1,4 @@
 extends Node
 
 
-var noite = 0
+var noite = 1

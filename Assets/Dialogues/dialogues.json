@@ -78,5 +78,13 @@
   {
 	"id": "TRANS_01",
 	"portrait": ""
+  },
+  {
+	"id": "NOITE2_SOMBRA_01",
+	"portrait": "res://Assets/Portraits/Sombra.png"
+  },
+  {
+	"id": "NOITE2_SOMBRA_02",
+	"portrait": "res://Assets/Portraits/Sombra.png"
   }
 ]

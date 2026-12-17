@@ -9,8 +9,9 @@ const ATTACK_TEXTURE: Texture2D = preload("res://Assets/Carta de Ataque.png")
 const DEFENSE_TEXTURE: Texture2D = preload("res://Assets/Carta de Defesa.png")
 const COUNTER_TEXTURE: Texture2D = preload("res://Assets/Carta de Counter.png")
 
-# Cena para onde o jogo vai quando o inimigo chega a 0 de vida.
-const CENA_VITORIA: String = "res://Main/Scenes/transition_night2.tscn"
+# Cenas para onde o jogo vai quando o inimigo chega a 0 de vida.
+const CENA_VITORIA_NOITE_1: String = "res://Main/Scenes/transition_night2.tscn"  # depois leva ao quarto
+const CENA_VITORIA_FINAL: String = "res://Main/Scenes/credits.tscn"
 
 # Sons de cada tipo de carta (jogador e inimigo).
 const SOM_ATAQUE: AudioStream = preload("res://Sons/CardAttack.wav")
@@ -176,7 +177,21 @@ func _build_player_deck() -> Array[CardData]:
 # O inimigo NÃO tem cartas de Counter (exclusivas do jogador).
 # Ponto de entrada para o inimigo mudar conforme a noite (noite_da_partida).
 func _build_enemy_deck() -> Array[CardData]:
+	match noite_da_partida:
+		2:
+			return _build_enemy_deck_noite_2()
+		_:
+			return _build_enemy_deck_noite_1()
+
+
+# (ataques, defesas, counters)
+func _build_enemy_deck_noite_1() -> Array[CardData]:
 	return _build_deck_from(10, 10, 0)
+
+
+# Por enquanto é uma cópia do deck da noite 1: altere os números aqui.
+func _build_enemy_deck_noite_2() -> Array[CardData]:
+	return _build_deck_from(11, 5, 6)
 
 
 func _make_card_data(card_name: String, card_description: String, card_type: String, texture: Texture2D) -> CardData:
@@ -582,7 +597,11 @@ func _vencer_partida() -> void:
 	# Zera vida, escudo, counter e turnos para a próxima partida de cartas.
 	GlobalCard.reiniciar_partida()
 
-	get_tree().change_scene_to_file(CENA_VITORIA)
+	if noite_da_partida == 1:
+		Global.noite = 2
+		get_tree().change_scene_to_file(CENA_VITORIA_NOITE_1)
+	else:
+		get_tree().change_scene_to_file(CENA_VITORIA_FINAL)
 
 
 func _on_turno_mudou(numero_turno: int, lado_da_vez: int) -> void:
