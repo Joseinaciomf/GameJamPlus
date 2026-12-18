@@ -1,0 +1,235 @@
+[gd_scene format=3 uid="uid://druvpvhvpb88q"]
+
+[ext_resource type="Texture2D" uid="uid://4b5st15y0c17" path="res://Assets/UI/backgroundcreditos.png" id="1_5d856"]
+[ext_resource type="FontFile" uid="uid://cljanmqcoge7q" path="res://Assets/Fonts/Jersey10-Regular.ttf" id="2_53moj"]
+[ext_resource type="Texture2D" uid="uid://d0ei4kgpsuvjy" path="res://Assets/UI/botaodica.png" id="3_ow2gd"]
+[ext_resource type="Script" uid="uid://npeokvjf8hc2" path="res://Main/Scripts/tutorial_page.gd" id="3_pagina"]
+[ext_resource type="Texture2D" uid="uid://lwgjo5cee5yh" path="res://Assets/ImagensTutorial/pag1.png" id="3_rupdp"]
+[ext_resource type="Texture2D" uid="uid://5g47deyujj4v" path="res://Assets/ImagensTutorial/pag2.png" id="4_pgikv"]
+[ext_resource type="Script" uid="uid://rrals5gqn14h" path="res://Main/Scripts/tips_screen_card.gd" id="4_script"]
+[ext_resource type="Texture2D" uid="uid://twsvhgknpjpa" path="res://Assets/ImagensTutorial/pag3.png" id="5_i8vd5"]
+[ext_resource type="Texture2D" uid="uid://b6l6yiyj8oj78" path="res://Assets/ImagensTutorial/pag4.png" id="6_l2ey2"]
+[ext_resource type="Texture2D" uid="uid://deh0rfrvf2w3k" path="res://Assets/ImagensTutorial/pag6.png" id="7_0j4ah"]
+[ext_resource type="Texture2D" uid="uid://cbbtq0lfqswfo" path="res://Assets/ImagensTutorial/pag5.png" id="7_l2ey2"]
+
+[sub_resource type="Resource" id="Resource_pag1"]
+script = ExtResource("3_pagina")
+texto = "O jogo de cartas funciona por turnos, começando sempre pelo Jogador. Cada turno é necessário jogar uma carta aleatória que vem do baralho"
+imagem = ExtResource("3_rupdp")
+
+[sub_resource type="Resource" id="Resource_pag2"]
+script = ExtResource("3_pagina")
+texto = "Os recursos de ambos os lados são a Vida e o Escudo. Se a Vida de algum dos lados chegar a zero, esse mesmo lado perde. A Vida pode ser removida com cartas de Ataque e Counter, enquanto o Escudo pode aumentar com uma carta de Defesa. O Escudo age como uma proteção e sofre ataques da mesma maneira que a Vida."
+imagem = ExtResource("4_pgikv")
+
+[sub_resource type="Resource" id="Resource_pag3"]
+script = ExtResource("3_pagina")
+texto = "A carta de Ataque faz com que você remova 6 pontos de Vida ou Escudo do oponente."
+imagem = ExtResource("5_i8vd5")
+
+[sub_resource type="Resource" id="Resource_pag4"]
+script = ExtResource("3_pagina")
+texto = "A carta de Defesa concede 4 pontos de Escudo para o Jogador, agindo como uma proteção. Se uma carta de Ataque der mais dano do que a quantidade de Escudo que algum lado tiver, o lado perde tanto o Escudo como a Vida que restou a qual o escudo não protegeu."
+imagem = ExtResource("6_l2ey2")
+
+[sub_resource type="Resource" id="Resource_pag5"]
+script = ExtResource("3_pagina")
+texto = "A carta de Counter anula a carta de Ataque que algum Jogador jogou no turno e reflete 10 de dano à quem jogou o ataque. Essa carta não surte efeito contra cartas de Escudo."
+imagem = ExtResource("7_l2ey2")
+
+[sub_resource type="Resource" id="Resource_pag6"]
+script = ExtResource("3_pagina")
+texto = "Seu objetivo final é fazer com que os pontos de Vida do oponente cheguem a zero, e evitar que os seus pontos cheguem a zero também. Boa sorte!"
+imagem = ExtResource("7_0j4ah")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rupdp"]
+
+[node name="TipsScreenCard" type="Control" unique_id=487724553]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_script")
+paginas = Array[ExtResource("3_pagina")]([SubResource("Resource_pag1"), SubResource("Resource_pag2"), SubResource("Resource_pag3"), SubResource("Resource_pag4"), SubResource("Resource_pag5"), SubResource("Resource_pag6")])
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=710000001]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Janela" type="CenterContainer" parent="." unique_id=628836514]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Janela" unique_id=119659292]
+custom_minimum_size = Vector2(600, 350)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_rupdp")
+
+[node name="TextureRect" type="TextureRect" parent="Janela/PanelContainer" unique_id=133359149]
+layout_mode = 2
+texture = ExtResource("1_5d856")
+
+[node name="MarginContainer" type="MarginContainer" parent="Janela/PanelContainer" unique_id=894102494]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Janela/PanelContainer/MarginContainer" unique_id=997487162]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Topo" type="HBoxContainer" parent="Janela/PanelContainer/MarginContainer/VBoxContainer" unique_id=710000002]
+layout_mode = 2
+
+[node name="Espaco" type="Control" parent="Janela/PanelContainer/MarginContainer/VBoxContainer/Topo" unique_id=710000003]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TitleLabel" type="Label" parent="Janela/PanelContainer/MarginContainer/VBoxContainer/Topo" unique_id=1225422477]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_shadow_color = Color(0.18417618, 0.1961416, 0.29654467, 1)
+theme_override_colors/font_outline_color = Color(0.21684882, 0.21396053, 0.38816646, 1)
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 8
+theme_override_constants/shadow_outline_size = 5
+theme_override_fonts/font = ExtResource("2_53moj")
+theme_override_font_sizes/font_size = 35
+text = "[ TUTORIAL ]"
+horizontal_alignment = 1
+
+[node name="BtnFechar" type="Button" parent="Janela/PanelContainer/MarginContainer/VBoxContainer/Topo" unique_id=710000004]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_outline_color = Color(0.21684882, 0.21396053, 0.38816646, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_53moj")
+theme_override_font_sizes/font_size = 25
+text = "X"
+
+[node name="Conteudo" type="HBoxContainer" parent="Janela/PanelContainer/MarginContainer/VBoxContainer" unique_id=710000005]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ImagemPagina" type="TextureRect" parent="Janela/PanelContainer/MarginContainer/VBoxContainer/Conteudo" unique_id=710000006]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(220, 180)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextLabel" type="RichTextLabel" parent="Janela/PanelContainer/MarginContainer/VBoxContainer/Conteudo" unique_id=914123722]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.8195427, 0.83592176, 0.9864126, 1)
+theme_override_colors/font_outline_color = Color(0.21684882, 0.21396053, 0.38816646, 1)
+theme_override_colors/font_shadow_color = Color(0.18417618, 0.1961416, 0.29654467, 1)
+theme_override_constants/line_separation = 0
+theme_override_constants/paragraph_separation = 0
+theme_override_constants/shadow_outline_size = 5
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 5
+theme_override_constants/text_highlight_h_padding = 10
+theme_override_fonts/normal_font = ExtResource("2_53moj")
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+fit_content = true
+
+[node name="Navegacao" type="HBoxContainer" parent="Janela/PanelContainer/MarginContainer/VBoxContainer" unique_id=802014700]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="SlotVoltar" type="Control" parent="Janela/PanelContainer/MarginContainer/VBoxContainer/Navegacao" unique_id=710000007]
+custom_minimum_size = Vector2(170, 40)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BtnVoltar" type="Button" parent="Janela/PanelContainer/MarginContainer/VBoxContainer/Navegacao/SlotVoltar" unique_id=1649310707]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme_override_colors/font_outline_color = Color(0.21684882, 0.21396053, 0.38816646, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_53moj")
+theme_override_font_sizes/font_size = 25
+text = "VOLTAR"
+
+[node name="ContadorLabel" type="Label" parent="Janela/PanelContainer/MarginContainer/VBoxContainer/Navegacao" unique_id=710000008]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.21684882, 0.21396053, 0.38816646, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_53moj")
+theme_override_font_sizes/font_size = 22
+text = "1/7"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SlotProximo" type="Control" parent="Janela/PanelContainer/MarginContainer/VBoxContainer/Navegacao" unique_id=710000009]
+custom_minimum_size = Vector2(170, 40)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BtnProximo" type="Button" parent="Janela/PanelContainer/MarginContainer/VBoxContainer/Navegacao/SlotProximo" unique_id=693317576]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+theme_override_colors/font_outline_color = Color(0.21684882, 0.21396053, 0.38816646, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_53moj")
+theme_override_font_sizes/font_size = 25
+text = "PROSSEGUIR"
+
+[node name="BtnAbrirDicas" type="TextureButton" parent="." unique_id=1430698751]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -70.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 70.0
+grow_horizontal = 0
+focus_mode = 0
+texture_normal = ExtResource("3_ow2gd")
+stretch_mode = 0

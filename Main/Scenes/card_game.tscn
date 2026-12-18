@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ctfvgxg7i2rpw" path="res://Main/Scripts/card_game.gd" id="1_ag1rv"]
 [ext_resource type="Texture2D" uid="uid://bab24nheo3cbn" path="res://Assets/Modelo de Costas-Carta.png" id="2_pw6p3"]
 [ext_resource type="Texture2D" uid="uid://cvjb2yrbn6qqs" path="res://Assets/Deck.png" id="3_20usb"]
+[ext_resource type="PackedScene" uid="uid://druvpvhvpb88q" path="res://Main/Scenes/tips_screen_card.tscn" id="3_h1sfq"]
 [ext_resource type="Texture2D" uid="uid://cbjdvs4bafrsr" path="res://Assets/Environment/Tabuleiro.png" id="4_n03dq"]
 [ext_resource type="AudioStream" uid="uid://n724q5a873hs" path="res://Sons/CardGameP.wav" id="5_dqnje"]
 [ext_resource type="PackedScene" uid="uid://bp7lguymcp6ja" path="res://Main/Scenes/UICard.tscn" id="6_lvhjo"]
@@ -12,6 +13,11 @@ script = ExtResource("1_ag1rv")
 enemy_back_texture = ExtResource("2_pw6p3")
 deck_jogador = NodePath("DeckJogador")
 deck_inimigo = NodePath("DeckInimigo")
+
+[node name="TutorialLayer" type="CanvasLayer" parent="." unique_id=1775756769]
+layer = 10
+
+[node name="TipsScreenCard" parent="TutorialLayer" unique_id=487724553 instance=ExtResource("3_h1sfq")]
 
 [node name="UICard" parent="." unique_id=250764743 instance=ExtResource("6_lvhjo")]
 offset_top = 0.0
