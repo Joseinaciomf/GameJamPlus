@@ -41,10 +41,18 @@ func load_intro_data() -> void:
 	text_database = load_csv_data("res://Assets/Dialogues/Dialogues.csv")
 	var full_json = load_json_data("res://Assets/Dialogues/dialogues.json")
 	
+	var prefixo: String = _prefixo_da_noite()
 	intro_sequence = []
 	for entry in full_json:
-		if entry["id"].begins_with(dialogue_prefix):
+		if entry["id"].begins_with(prefixo):
 			intro_sequence.append(entry)
+
+## A tela preta de abertura (prefixo "INTRO") muda conforme a noite do Global.
+## Outras telas que usam este script (ex.: transição) mantêm o próprio prefixo.
+func _prefixo_da_noite() -> String:
+	if dialogue_prefix == "INTRO" and Global.noite == 2:
+		return "NOITE2_INTRO"
+	return dialogue_prefix
 
 ## Leitor do CSV
 func load_csv_data(file_path: String) -> Dictionary:

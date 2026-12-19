@@ -80,11 +80,51 @@
 	"portrait": ""
   },
   {
+	"id": "NOITE2_INTRO_01",
+	"portrait": ""
+  },
+  {
+	"id": "NOITE2_INTRO_02",
+	"portrait": ""
+  },
+  {
+	"id": "NOITE2_INTRO_03",
+	"portrait": ""
+  },
+  {
+	"id": "NOITE2_INTRO_04",
+	"portrait": ""
+  },
+  {
+	"id": "NOITE2_INTRO_05",
+	"portrait": ""
+  },
+  {
+	"id": "NOITE2_INTRO_06",
+	"portrait": ""
+  },
+  {
 	"id": "NOITE2_SOMBRA_01",
 	"portrait": "res://Assets/Portraits/Sombra.png"
   },
   {
 	"id": "NOITE2_SOMBRA_02",
+	"portrait": ""
+  },
+  {
+	"id": "NOITE2_SOMBRA_03",
 	"portrait": "res://Assets/Portraits/Sombra.png"
+  },
+  {
+	"id": "NOITE2_SOMBRA_04",
+	"portrait": ""
+  },
+  {
+	"id": "NOITE2_SOMBRA_05",
+	"portrait": "res://Assets/Portraits/Sombra.png"
+  },
+  {
+	"id": "NOITE2_SOMBRA_06",
+	"portrait": ""
   }
 ]
